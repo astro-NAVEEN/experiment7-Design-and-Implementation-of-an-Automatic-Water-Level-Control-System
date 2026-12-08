@@ -113,6 +113,74 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 ---
 
 ## Program
+~~~
+#include "main.h"
+#include <stdio.h>
+#include <string.h>
+
+ADC_HandleTypeDef hadc1;
+UART_HandleTypeDef huart2;
+
+char msg[100];
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+
+    MX_GPIO_Init();
+    MX_ADC1_Init();
+    MX_USART2_UART_Init();
+
+    uint32_t adcValue;
+    uint32_t percentage;
+
+    while (1)
+    {
+        // Start ADC Conversion
+        HAL_ADC_Start(&hadc1);
+
+        // Wait until conversion completes
+        HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
+
+        // Read ADC value
+        adcValue = HAL_ADC_GetValue(&hadc1);
+
+        // Stop ADC
+        HAL_ADC_Stop(&hadc1);
+
+        // Convert to percentage
+        percentage = (adcValue * 100) / 4095;
+
+        // Check water level
+        if (percentage <= 30)
+        {
+            sprintf(msg,
+            "ADC Value: %lu\r\nWater Level: %lu%%\r\nStatus: LOW\r\n\r\n",
+            adcValue, percentage);
+        }
+        else if (percentage <= 70)
+        {
+            sprintf(msg,
+            "ADC Value: %lu\r\nWater Level: %lu%%\r\nStatus: MEDIUM\r\n\r\n",
+            adcValue, percentage);
+        }
+        else
+        {
+            sprintf(msg,
+            "ADC Value: %lu\r\nWater Level: %lu%%\r\nStatus: HIGH\r\n\r\n",
+            adcValue, percentage);
+        }
+
+        HAL_UART_Transmit(&huart2,
+                          (uint8_t *)msg,
+                          strlen(msg),
+                          HAL_MAX_DELAY);
+
+        HAL_Delay(1000);
+    }
+}
+~~~
 
 
 ## Circuit Connections
@@ -176,6 +244,9 @@ GND  ---| GND                |
 ---
 
 ## Expected Output
+
+<img width="2720" height="1530" alt="Gemini_Generated_Image_px2c4epx2c4epx2c" src="https://github.com/user-attachments/assets/9c1c4f4f-dc6f-4804-84a1-329fb9cadb4f" />
+
 
 ### Low Water Level
 
