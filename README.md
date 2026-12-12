@@ -243,7 +243,7 @@ GND  ---| GND                |
 
 ---
 
-## Expected Output
+## Output
 
 <img width="2720" height="1530" alt="Gemini_Generated_Image_px2c4epx2c4epx2c" src="https://github.com/user-attachments/assets/9c1c4f4f-dc6f-4804-84a1-329fb9cadb4f" />
 
